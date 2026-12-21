@@ -1,6 +1,6 @@
 **[im.ooowl.net](https://im.ooowl.net)**
 
-My personal portfolio. Build with [Astro](https://astro.build).
+My personal portfolio. Built with [Astro](https://astro.build).
 
 Inspired by [57t.io](https://github.com/tuyuritio/tuyuritio.github.io) and [gxres.net](https://www.gxres.net/)
 
