@@ -4,7 +4,7 @@ title: About
 
 #### Hello there!
 
-This is Frederick Chen. I'm a high school student from China and a passionate creator. Fascinated by the workings of the world, algorithms and visual design.
+I'm a high school student and a passionate creator. Fascinated by the workings of the world, algorithms and visual design.
 
 In my spare time, I like to try my hand at developing some interesting projects, and I sometimes jot down my thoughts on my [blog (in Chinese)](https://www.ooowl.net/).
 
@@ -12,7 +12,7 @@ At the same time, I enjoy exploring metropolitan transport systems. I also enjoy
 
 #### Skills & Learning
 
-I don’t have any outstanding talents; with everything, I’m only ‘a bit’ good at it. Of course, I’ll carry on trying new things as well.
+I don’t have any outstanding talents; with everything, I’m only learn ‘a little bit’ about it. Of course, I’ll carry on trying new things as well.
 
 - C++: For competitive programming (now retired)
 - Javascript / Typescript
@@ -24,4 +24,4 @@ I don’t have any outstanding talents; with everything, I’m only ‘a bit’ 
 #### Others
 
 - Games: Minecraft, Terraria, Cities: Skylines
-- Music: Punk, electronic, nu-metal, Mandarin pop, Cantonese pop
+- Music: Punk, electronic, nu-metal, Mandapop, Cantopop
