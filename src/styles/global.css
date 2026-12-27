@@ -101,8 +101,8 @@
 		--color-muted: #9ca3af;
 		--color-line: #1e293b;
 		--color-accent: #60a5fa;
-		/* Nav hover border: one step darker than the dark-mode link accent. */
-		--color-accent-soft: #3b82f6;
+		/* Nav hover border: deeper than the dark-mode link accent. */
+		--color-accent-soft: #2563eb;
 		--color-card-muted: #111827;
 	}
 }
