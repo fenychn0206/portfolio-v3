@@ -12,59 +12,66 @@
 
 /* Fonts */
 
-/* Ioskeley Mono is self-hosted under the SIL Open Font License 1.1; the
-   licence ships alongside the files in `public/fonts/IoskeleyMono-OFL.txt`.
+/* JetBrains Mono is self-hosted under the SIL Open Font License 1.1; the
+   licence ships alongside the files in `public/fonts/JetBrainsMono-OFL.txt`.
    Same-origin files avoid a third-party CDN, which would add DNS, handshake and
    TLS work before the first line can paint, and is often slow from mainland China. */
 @font-face {
-	font-family: 'Ioskeley Mono';
+	font-family: 'JetBrains Mono';
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: url('/fonts/IoskeleyMono-Regular.woff2') format('woff2');
+	src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
 }
 
 @font-face {
-	font-family: 'Ioskeley Mono';
+	font-family: 'JetBrains Mono';
 	font-style: italic;
 	font-weight: 400;
 	font-display: swap;
-	src: url('/fonts/IoskeleyMono-Italic.woff2') format('woff2');
+	src: url('/fonts/JetBrainsMono-Italic.woff2') format('woff2');
 }
 
+/* Smaller headings and emphasis keep the heavier 700 face; the large display
+   headings below use the standard Bold face instead. */
 @font-face {
-	font-family: 'Ioskeley Mono';
+	font-family: 'JetBrains Mono';
 	font-style: normal;
 	font-weight: 700;
 	font-display: swap;
-	src: url('/fonts/IoskeleyMono-ExtraBold.woff2') format('woff2');
+	src: url('/fonts/JetBrainsMono-ExtraBold.woff2') format('woff2');
 }
 
-/* Ioskeley's Bold face renders noticeably lighter than the reference's
-   Berkeley Mono Bold. ExtraBold matches the reference's rendered weight, so
-   it is declared as the 700 face here. */
 @font-face {
-	font-family: 'Ioskeley Mono';
+	font-family: 'JetBrains Mono';
 	font-style: italic;
 	font-weight: 700;
 	font-display: swap;
-	src: url('/fonts/IoskeleyMono-ExtraBoldItalic.woff2') format('woff2');
+	src: url('/fonts/JetBrainsMono-ExtraBoldItalic.woff2') format('woff2');
 }
 
-/* Large display headings keep the original Bold face: ExtraBold is right for
-   the smaller headings and emphasis, but reads too heavy at 20px and above. */
+/* Large display headings use the standard Bold face; the wordmark steps down
+   to SemiBold. ExtraBold is reserved for smaller headings and emphasis. */
 @font-face {
-	font-family: 'Ioskeley Mono Heading';
+	font-family: 'JetBrains Mono Heading';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/JetBrainsMono-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'JetBrains Mono Heading';
 	font-style: normal;
 	font-weight: 700;
 	font-display: swap;
-	src: url('/fonts/IoskeleyMono-Bold.woff2') format('woff2');
+	src: url('/fonts/JetBrainsMono-Bold.woff2') format('woff2');
 }
 
 @layer base {
 	h1,
 	h2 {
-		font-family: 'Ioskeley Mono Heading', var(--font-mono);
+		font-family: 'JetBrains Mono Heading', var(--font-mono);
 	}
 }
 
@@ -82,7 +89,7 @@
 	--color-accent-soft: #bfdbfe;
 	--color-card-muted: #f3f4f6;
 
-	--font-mono: 'Ioskeley Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 		'Courier New', monospace;
 }
 
@@ -105,8 +112,7 @@
 		   text noticeably lighter than the reference at the same weight. */
 		@apply bg-background font-mono text-foreground;
 
-		/* Ioskeley Mono reads a little looser than the reference at the same
-		   size; tighten the tracking without changing its proportions. */
+		/* A small negative tracking keeps the monospaced copy from feeling loose. */
 		letter-spacing: -0.015em;
 	}
 
