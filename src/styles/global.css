@@ -246,7 +246,7 @@ html .prose code.contact-email {
 	border-radius: 0;
 	font-size: 1em;
 	font-weight: 400;
-	color: var(--color-foreground);
+	color: var(--color-subtle);
 	background-color: transparent;
 	white-space: nowrap;
 }
