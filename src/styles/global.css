@@ -101,7 +101,8 @@
 		--color-muted: #9ca3af;
 		--color-line: #1e293b;
 		--color-accent: #60a5fa;
-		--color-accent-soft: #60a5fa;
+		/* Keep the nav hover border as light as it is in light mode. */
+		--color-accent-soft: #bfdbfe;
 		--color-card-muted: #111827;
 	}
 }
