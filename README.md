@@ -2,7 +2,7 @@
 
 My personal portfolio. Built with [Astro](https://astro.build).
 
-Inspired by [gxres.net](https://www.gxres.net/) and [jettchen.me](https://jettchen.me/) ([source](https://github.com/JettChenT/personal_v2)).
+Inspired by [gxres.net](https://www.gxres.net/) and [jettchen.me](https://jettchen.me/).
 
 The site is set in [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), licensed under the [SIL Open Font License 1.1](public/fonts/JetBrainsMono-OFL.txt).
 
