@@ -6,8 +6,6 @@ title: About
 
 This is Frederick Chen. I'm a high school student from China and a passionate creator. Fascinated by the workings of the world, algorithms and visual design.
 
->  *Working on learning to accept this rotten world.*
-
 In my spare time, I like to try my hand at developing some interesting projects, and I sometimes jot down my thoughts on my [blog (in Chinese)](https://www.ooowl.net/).
 
 At the same time, I enjoy exploring metropolitan transport systems. I also enjoy using the Minecraft mod [Minecraft Transit Railway](https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway) to build my dream public transport systems.
