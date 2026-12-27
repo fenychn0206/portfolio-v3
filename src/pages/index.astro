@@ -7,10 +7,20 @@ if (!about) {
 	throw new Error("Missing content entry: src/content/about.md");
 }
 const { Content } = await render(about);
+
+const tagline = "Working on learning to accept this rotten world";
 ---
 
 <Site active="about">
-	<article class="prose">
+	<article class="prose mt-12">
+		<p class="text-lg leading-7 text-foreground">{tagline}</p>
 		<Content />
+		<p>
+			You can find me on{" "}
+			<a href="https://github.com/fenychn0206" target="_blank" rel="noreferrer">GitHub</a>,{" "}
+			<a href="https://x.com/fenychn0206" target="_blank" rel="noreferrer">Twitter</a>,{" "}
+			<a href="https://mast.dragon-fly.club/@fenychn0206" target="_blank" rel="noreferrer me">Mastodon</a>, or email at{" "}
+			<a href="mailto:me@ooowl.net" class="contact-email-link"><code class="contact-email">me at ooowl dot net</code></a>.
+		</p>
 	</article>
 </Site>

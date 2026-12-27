@@ -12,69 +12,112 @@
 
 /* Fonts */
 
-/* Self-hosted on purpose: a third-party CDN would add DNS, handshake and TLS
-   work before the first code sample can paint, and is often slow from mainland
-   China. Same-origin files are cached by the same CDN that serves the HTML. */
+/* JetBrains Mono is self-hosted under the SIL Open Font License 1.1; the
+   licence ships alongside the files in `public/fonts/JetBrainsMono-OFL.txt`.
+   Same-origin files avoid a third-party CDN, which would add DNS, handshake and
+   TLS work before the first line can paint, and is often slow from mainland China. */
 @font-face {
-	font-family: 'Noto Sans Mono';
+	font-family: 'JetBrains Mono';
 	font-style: normal;
-	font-weight: 100 900;
+	font-weight: 400;
 	font-display: swap;
-	src: url('/fonts/noto-sans-mono-latin-wght-normal.woff2?v=5.3.0') format('woff2-variations');
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
 }
 
 @font-face {
-	font-family: 'Noto Sans Mono';
-	font-style: normal;
-	font-weight: 100 900;
+	font-family: 'JetBrains Mono';
+	font-style: italic;
+	font-weight: 400;
 	font-display: swap;
-	src: url('/fonts/noto-sans-mono-latin-ext-wght-normal.woff2?v=5.3.0') format('woff2-variations');
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
-		U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	src: url('/fonts/JetBrainsMono-Italic.woff2') format('woff2');
+}
+
+/* Smaller headings and emphasis keep the heavier 700 face; the large display
+   headings below use the standard Bold face instead. */
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/JetBrainsMono-ExtraBold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: italic;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/JetBrainsMono-ExtraBoldItalic.woff2') format('woff2');
+}
+
+/* Large display headings use the standard Bold face; the wordmark steps down
+   to SemiBold. ExtraBold is reserved for smaller headings and emphasis. */
+@font-face {
+	font-family: 'JetBrains Mono Heading';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/JetBrainsMono-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'JetBrains Mono Heading';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/JetBrainsMono-Bold.woff2') format('woff2');
+}
+
+@layer base {
+	h1,
+	h2 {
+		font-family: 'JetBrains Mono Heading', var(--font-mono);
+	}
 }
 
 /* Design Tokens */
 
-/* Values mirror the blog (www.ooowl.net) so both sites share one palette. */
+/* The palette and type follow jettchen.me: a monospaced, mostly monochrome
+   page whose only strong colour is the blue used by bracket navigation. */
 @theme {
-	--color-primary: #2e405b;
 	--color-background: #ffffff;
+	--color-foreground: #030712;
+	--color-subtle: #374151;
+	--color-muted: #6b7280;
+	--color-line: #e5e7eb;
+	--color-accent: #1d4ed8;
+	--color-accent-soft: #bfdbfe;
+	--color-card-muted: #f3f4f6;
 
-	/* Filled action accent, kept for parity with the blog. */
-	--color-action: #1871c2;
-
-	/* Headings use the UI sans stack as well; the serif display face is gone. */
-	--font-header: var(--font-ui);
-	--font-ui: 'Source Sans Pro', 'Roboto', 'Helvetica', 'Helvetica Neue', 'Source Han Sans SC', 'Source Han Sans TC',
-		'PingFang SC', 'PingFang HK', 'PingFang TC', sans-serif;
-	--font-code: 'Noto Sans Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 		'Courier New', monospace;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--color-primary: #ffffff;
-		--color-background: #232222;
+		--color-background: #030712;
+		--color-foreground: #f9fafb;
+		--color-subtle: #d1d5db;
+		--color-muted: #9ca3af;
+		--color-line: #1e293b;
+		--color-accent: #60a5fa;
+		--color-accent-soft: #60a5fa;
+		--color-card-muted: #111827;
 	}
 }
 
-:root {
-	/* Let the browser add spacing between CJK and Latin/punctuation runs. */
-	text-autospace: normal;
+@layer base {
+	html {
+		/* Keep the browser's default smoothing: force-antialiasing made the
+		   text noticeably lighter than the reference at the same weight. */
+		@apply bg-background font-mono text-foreground;
 
-	/* Subtle grid and text shadow; readable on both themes. */
-	--grid-shadow-color: rgb(0 0 0 / 0.04);
+		/* A small negative tracking keeps the monospaced copy from feeling loose. */
+		letter-spacing: -0.015em;
+	}
 
-	/* Quote rule: a neutral grey, GitHub-like border. */
-	--quote-border: #d0d7de;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--grid-shadow-color: rgb(255 255 255 / 0.04);
-		--quote-border: #6e7681;
+	body {
+		min-height: 100vh;
 	}
 }
 
@@ -94,173 +137,96 @@
 	}
 }
 
-/* Base Elements */
+/* Layout */
 
-html {
-	@apply bg-background font-ui text-primary antialiased;
-
-	text-shadow: 1px 1px 1px var(--grid-shadow-color);
-	background-size: 7px 7px;
-	background-image: linear-gradient(to right, var(--grid-shadow-color) 1px, transparent 1px),
-		linear-gradient(to bottom, var(--grid-shadow-color) 1px, transparent 1px);
+/* This mirrors the reference container: 100% wide on phones, 75% at lg and
+   60% at xl, with the 2rem gutters included in that width. The cap keeps the
+   text column comfortable on very wide screens. */
+.site-shell {
+	width: 100%;
+	max-width: 1400px;
+	margin: 1rem auto 0;
+	padding: 0 2rem 4rem;
 }
 
-/* Anchor the paper grid to the viewport so it does not slide under the
-   content while scrolling. Desktop only: fixed backgrounds are known to
-   stutter and repaint badly on mobile browsers. */
 @media (min-width: 1024px) {
-	html {
-		background-attachment: fixed;
+	.site-shell {
+		width: 75%;
+		margin-top: 2rem;
 	}
 }
 
-:where(a):not(.not-underline-hover) {
-	@apply p-[1.5px] underline decoration-[0.1em] underline-offset-2 duration-300 ease-in-out;
-}
-
-:where(a):not(.not-underline-hover):hover {
-	@apply bg-primary text-background decoration-primary;
+@media (min-width: 1280px) {
+	.site-shell {
+		width: 60%;
+	}
 }
 
 /* Article typography */
 
-/* Type scale and rhythm copied from the blog's Markdown article styles. These
-   rules sit after the plugin's own utilities, so equal-specificity selectors
-   replace its first/last-child margin resets. */
-@layer utilities {
-	.prose :where(p, ul, ol) {
-		margin-block: 1em;
-		line-height: 1.75;
-	}
-
-	.prose :where(ul, ol) {
-		padding-inline-start: 1.25em;
-	}
-
-	.prose :where(li) {
-		margin-block: 0;
-		padding-inline-start: 0;
-		line-height: 1.75;
-	}
-
-	.prose :where(strong) {
-		font-weight: 700;
-	}
-
-	.prose :where(h1, h2, h3, h4, h5, h6) {
-		font-weight: 600;
-		line-height: 1.25;
-		scroll-margin-top: 1.5rem;
-	}
-
-	.prose :where(h1) {
-		margin-block: 1rem;
-		font-size: 2.25em;
-	}
-
-	.prose :where(h2) {
-		margin-block: 1.75em 0.5em;
-		font-size: 1.75em;
-	}
-
-	.prose :where(h3) {
-		margin-block: 1.5em 0.5em;
-		font-size: 1.375em;
-	}
-
-	.prose :where(h4) {
-		margin-block: 1em;
-		font-size: 1.125em;
-	}
-
-	/* Quotes use the same indent and rhythm as the blog's alerts, with a
-	   neutral grey rule and upright text. */
-	.prose :where(blockquote) {
-		margin-block: 1.5em;
-		padding: 0.25rem 0 0.25rem 1rem;
-		border-inline-start: 3px solid var(--quote-border);
-		font-style: normal;
-		font-weight: inherit;
-	}
-
-	.prose :where(blockquote) > :first-child {
-		margin-top: 0;
-	}
-
-	.prose :where(blockquote) > :last-child {
-		margin-bottom: 0;
-	}
-
-	.prose :where(blockquote)::before,
-	.prose :where(blockquote)::after,
-	.prose :where(blockquote) p:first-of-type::before,
-	.prose :where(blockquote) p:last-of-type::after {
-		content: none;
-	}
-
-	.prose :where(hr) {
-		margin-block: 2em;
-		border: 1px solid currentColor;
-	}
-
-	.prose :where(img, video) {
-		margin-block: 0;
-		max-width: 100%;
-	}
-
-	.prose :where(figure, picture) {
-		margin-block: 1em;
-	}
-}
-
-/* The article sits directly under the nav, so trim the leading heading margin
-   instead of letting the 1.75em heading margin stack on top of the nav. */
-.prose > :first-child {
-	margin-top: 2rem;
-}
-
-/* Tailwind Typography ships a fixed grey palette. The site is monochrome, so
-   let every prose element inherit the page colour instead. */
+/* Tailwind Typography ships a fixed grey palette. Point its variables at the
+   theme tokens so prose follows the same light/dark ink as the rest of the
+   page (links stay black, bullets stay muted, as in the reference). */
 .prose {
-	--tw-prose-body: currentColor;
-	--tw-prose-headings: currentColor;
-	--tw-prose-lead: currentColor;
-	--tw-prose-links: currentColor;
-	--tw-prose-bold: currentColor;
-	--tw-prose-counters: currentColor;
-	--tw-prose-bullets: currentColor;
-	--tw-prose-hr: currentColor;
-	--tw-prose-quotes: currentColor;
-	--tw-prose-quote-borders: currentColor;
-	--tw-prose-captions: currentColor;
-	--tw-prose-code: currentColor;
-	--tw-prose-pre-code: currentColor;
-	--tw-prose-pre-bg: transparent;
-	--tw-prose-th-borders: currentColor;
-	--tw-prose-td-borders: currentColor;
-	--tw-prose-kbd: currentColor;
-	--tw-prose-kbd-shadows: 0 0 0;
+	/* The body aligns with the header instead of Typography's 65ch cap. */
+	max-width: none;
 
-	line-height: 1.5;
+	--tw-prose-body: var(--color-subtle);
+	--tw-prose-lead: var(--color-subtle);
+	--tw-prose-headings: var(--color-foreground);
+	--tw-prose-links: var(--color-foreground);
+	--tw-prose-bold: var(--color-foreground);
+	--tw-prose-counters: var(--color-muted);
+	--tw-prose-bullets: var(--color-muted);
+	--tw-prose-hr: var(--color-line);
+	--tw-prose-quotes: var(--color-subtle);
+	--tw-prose-quote-borders: var(--color-line);
+	--tw-prose-captions: var(--color-muted);
+	--tw-prose-code: var(--color-foreground);
+	--tw-prose-pre-code: var(--color-foreground);
+	--tw-prose-pre-bg: var(--color-card-muted);
+	--tw-prose-th-borders: var(--color-line);
+	--tw-prose-td-borders: var(--color-line);
+	--tw-prose-kbd: var(--color-foreground);
 }
 
-/* Markdown tweaks carried over from the blog's typography configuration. */
-html .prose :where(code)::before,
-html .prose :where(code)::after {
+/* Quotes use the same neutral rule as the blog, with upright text. */
+.prose :where(blockquote) {
+	margin-block: 1.5em;
+	padding: 0.25rem 0 0.25rem 1rem;
+	border-inline-start: 3px solid var(--color-line);
+	font-style: normal;
+	font-weight: inherit;
+}
+
+.prose :where(blockquote) > :first-child {
+	margin-top: 0;
+}
+
+.prose :where(blockquote) > :last-child {
+	margin-bottom: 0;
+}
+
+.prose :where(blockquote)::before,
+.prose :where(blockquote)::after,
+.prose :where(blockquote) p:first-of-type::before,
+.prose :where(blockquote) p:last-of-type::after {
 	content: none;
 }
 
-html .prose :where(li) {
-	white-space: normal;
-	word-wrap: break-word;
+.prose :where(iframe) {
+	max-width: 100%;
 }
 
-/* Inline code, matching the blog's palette in both themes. */
+/* Inline code, neutral in both themes. */
 html code,
 html pre {
-	font-family: var(--font-code);
-	text-shadow: none;
-	text-autospace: no-autospace;
+	font-family: var(--font-mono);
+}
+
+html .prose :where(code)::before,
+html .prose :where(code)::after {
+	content: none;
 }
 
 html .prose :where(:not(pre):not(a) > code) {
@@ -268,26 +234,25 @@ html .prose :where(:not(pre):not(a) > code) {
 	border-radius: 0.375rem;
 	font-size: 0.9em;
 	font-weight: 400;
-	color: #c7254e;
-	background-color: #f9f2f4;
+	color: var(--color-foreground);
+	background-color: var(--color-card-muted);
 	white-space: normal;
 	word-wrap: break-word;
 }
 
-@media (prefers-color-scheme: dark) {
-	html .prose :where(:not(pre):not(a) > code) {
-		color: #e06c75;
-		background-color: #3a242a;
-	}
+/* The contact email uses the reference's bordered inline-code treatment. */
+html .prose a.contact-email-link {
+	color: inherit;
+	text-decoration: none;
 }
 
-/* Hide the scrollbar while keeping the element scrollable, so the desktop
-   content column does not read as a separate pane. */
-@utility scrollbar-hide {
-	scrollbar-width: none;
-	-ms-overflow-style: none;
-
-	&::-webkit-scrollbar {
-		display: none;
-	}
+html .prose code.contact-email {
+	padding: 0 0.25rem;
+	border: 1px solid var(--color-line);
+	border-radius: 0;
+	font-size: 1em;
+	font-weight: 400;
+	color: var(--color-subtle);
+	background-color: transparent;
+	white-space: nowrap;
 }

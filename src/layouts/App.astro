@@ -8,10 +8,7 @@ interface Props {
 	description?: string;
 }
 
-const {
-	title = "Frederick Chen (@fenychn0206)",
-	description = "Student / ex-OIer / Blogger / Developer / Metropolitan Transport Enthusiasts"
-} = Astro.props;
+const { title = "Frederick Chen (@fenychn0206)", description = "Student / ex-OIer / Blogger / Developer / Metropolitan Transport Enthusiasts" } = Astro.props;
 ---
 
 <html lang="zh-CN">
@@ -61,7 +58,7 @@ const {
 
 		<title>{title}</title>
 	</head>
-<body class="lg:h-screen lg:overflow-hidden">
+	<body>
 		<slot />
 	</body>
 </html>
